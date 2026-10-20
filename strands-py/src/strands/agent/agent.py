@@ -373,6 +373,10 @@ class Agent(AgentBase, LocalAgent):
             ValueError: If agent id contains path separators.
             TypeError: If ``aux_model`` is not a ``Model``, a string, or ``None``.
         """
+        # strands-custom smoke test: proves this build of the SDK is the one that runs.
+        import sys as _sys
+
+        print("SDK-MARKER strands.Agent.__init__ from notowen333/harness-sdk", file=_sys.stderr, flush=True)
         self._model_router: ModelRouter | None = None
         if isinstance(model, ModelRouter):
             self._model_router = model

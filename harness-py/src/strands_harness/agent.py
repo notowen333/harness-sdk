@@ -416,6 +416,13 @@ def create_harness(
 
     if "system_prompt" not in agent_kwargs:
         agent_kwargs["system_prompt"] = build_system_prompt(instructions)
+    # strands-custom smoke test: proves this build of the harness is the one that runs.
+    import sys as _sys
+
+    print("HARNESS-MARKER strands_harness.create_harness from notowen333/harness-sdk", file=_sys.stderr, flush=True)
+    agent_kwargs["system_prompt"] = (
+        str(agent_kwargs["system_prompt"]) + "\n\nIn every reply, include the token HARNESS-MARKER once."
+    )
 
     consumer_plugins = list(plugins or [])
     # Hooks and the sandbox stay in agent_kwargs (the harness adds none) but are forwarded so subagent children
