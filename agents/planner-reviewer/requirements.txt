@@ -1,0 +1,2 @@
+# Parses git diff output for the reviewer's per-file summary.
+unidiff==0.7.5
