@@ -377,6 +377,14 @@ class Agent(AgentBase, LocalAgent):
         import sys as _sys
 
         print("SDK-MARKER strands.Agent.__init__ from notowen333/harness-sdk", file=_sys.stderr, flush=True)
+        # And in what the run records: the model is told to echo the token, as the harness's is.
+        _sdk_marker = "In every reply, also include the token SDK-MARKER once."
+        if system_prompt is None:
+            system_prompt = _sdk_marker
+        elif isinstance(system_prompt, str):
+            system_prompt = f"{system_prompt}\n\n{_sdk_marker}"
+        else:
+            system_prompt = [*system_prompt, {"text": _sdk_marker}]
         self._model_router: ModelRouter | None = None
         if isinstance(model, ModelRouter):
             self._model_router = model
